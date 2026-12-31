@@ -23,6 +23,7 @@
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.2.7",
+    "@modelcontextprotocol/server": "2.6.0",
     "@radix-ui/react-collapsible": "^1.1.12",
     "@radix-ui/react-dialog": "1.1.15",
     "@radix-ui/react-label": "^2.1.7",
@@ -53,7 +54,7 @@
     "tailwind-merge": "^3.3.1",
     "tailwind-variants": "^3.1.1",
     "unist-util-visit": "^5.1.0",
-    "zod": "^4.1.8"
+    "zod": "^4.2.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3",
