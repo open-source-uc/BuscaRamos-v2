@@ -145,6 +145,30 @@ import { Card } from "@/components/ui/Card";
 - **Lazy loading** de componentes
 - **Optimización de imágenes** automática de Next.js
 
+## 🤖 Servidor MCP
+
+BuscaRamos tiene un servidor [MCP](https://modelcontextprotocol.io) público y de solo lectura en `https://buscaramos.osuc.dev/mcp`, para que los asistentes de IA consulten los datos de la plataforma. No requiere autenticación. Las instrucciones para estudiantes están en [`/agents`](https://buscaramos.osuc.dev/agents).
+
+| Herramienta                     | Qué entrega                                             |
+| ------------------------------- | ------------------------------------------------------- |
+| `search_courses`                | Búsqueda de cursos con filtros y orden                  |
+| `list_filter_values`            | Valores válidos para cada filtro                        |
+| `get_course`                    | Detalle, requisitos, equivalencias y resumen de reseñas |
+| `get_course_reviews`            | Reseñas paginadas, sin datos de quien las escribió      |
+| `get_course_sections`           | Secciones, NRC, horarios y salas de un semestre         |
+| `build_schedule`                | Combinaciones de secciones sin topes                    |
+| `list_programs` / `get_program` | Mallas disponibles y sus cursos por semestre            |
+
+El código está en `src/lib/mcp/` y la ruta en `src/app/mcp/route.ts`. Para probarlo localmente:
+
+```bash
+pnpm run preview
+npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport http --method tools/list
+```
+
+> [!IMPORTANT]
+> El endpoint es público: nunca devuelvas `user_id`, `comment_path` ni reseñas reportadas u ocultas.
+
 ## 🚀 Deployment
 
 ### Cloudflare Pages

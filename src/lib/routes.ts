@@ -1,5 +1,8 @@
 export const BASE_URL = "https://buscaramos.osuc.dev";
 
+/** Endpoint MCP público (src/app/mcp/route.ts) */
+export const MCP_URL = `${BASE_URL}/mcp`;
+
 export const ROUTES = {
   HOME: "/",
   CATALOG: "/catalog",
@@ -7,6 +10,7 @@ export const ROUTES = {
   CURRICULUM: "/curriculum",
   SCHEDULE: "/schedule",
   CONTRIBUTORS: "/contributors",
+  AGENTS: "/agents",
   ABOUT: "https://osuc.dev/about/",
   CONDUCT: "https://osuc.dev/conduct/",
   CONTACT: "mailto:coord@osuc.dev",
@@ -31,6 +35,7 @@ export const FOOTER_SECTIONS = [
       { label: "Catálogo", href: ROUTES.CATALOG },
       { label: "Reseñas", href: ROUTES.REVIEWS },
       { label: "Contribuidores", href: ROUTES.CONTRIBUTORS },
+      { label: "Conecta tu IA", href: ROUTES.AGENTS },
     ],
   },
   {
