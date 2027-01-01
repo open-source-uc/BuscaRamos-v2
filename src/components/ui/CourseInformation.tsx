@@ -27,7 +27,7 @@ export default function CourseInformation({
   return (
     <section className="border border-border rounded-md bg-accent px-6 py-8">
       <Pill className="hover:bg-muted" variant="ghost_blue" size="sm" icon={GraduationCapIcon}>
-        <Link href={`/${course.sigle}`}>
+        <Link href={`/${course.sigle}`} prefetch={false}>
           <p className="text-xs">{course.sigle}</p>
         </Link>
       </Pill>

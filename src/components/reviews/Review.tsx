@@ -69,7 +69,7 @@ export default function Review({
                 size="xs"
                 icon={GraduationCapIcon}
               >
-                <Link href={`/${course.sigle}`}>
+                <Link href={`/${course.sigle}`} prefetch={false}>
                   <p className="text-xs">{course.sigle}</p>
                 </Link>
               </Pill>

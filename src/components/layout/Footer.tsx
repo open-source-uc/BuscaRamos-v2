@@ -31,6 +31,7 @@ export default function Footer() {
                   <li key={href}>
                     <Link
                       href={href}
+                      prefetch={false}
                       className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                     >
                       {label}

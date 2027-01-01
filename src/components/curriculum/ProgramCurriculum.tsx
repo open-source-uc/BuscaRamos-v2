@@ -85,6 +85,7 @@ export default function ProgramCurriculum({ program }: ProgramCurriculumProps) {
                   <Link
                     key={course.sigle}
                     href={`/${course.sigle}`}
+                    prefetch={false}
                     target="_blank"
                     className={cn(
                       "rounded-md border border-accent-border bg-accent px-3 py-2 text-xs hover:bg-muted transition-colors min-w-35",

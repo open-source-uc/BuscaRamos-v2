@@ -146,6 +146,7 @@ export default function LandingSearch() {
           <Button asChild className="bg-white shadow-sm" variant="outline" size="lg">
             <Link
               href={ROUTES.CATALOG}
+              prefetch={false}
               aria-label="Ver todos los cursos disponibles en el catálogo"
             >
               Ver todos los cursos

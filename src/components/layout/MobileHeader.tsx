@@ -55,7 +55,12 @@ export default function MobileHeader() {
   return (
     <header ref={headerRef} className="xl:hidden border-background flex w-full items-center px-2">
       <div className="flex w-full justify-between">
-        <Link className="flex items-center gap-1 shrink-0 z-110" href={"/"} onClick={closeMenu}>
+        <Link
+          className="flex items-center gap-1 shrink-0 z-110"
+          href={"/"}
+          prefetch={false}
+          onClick={closeMenu}
+        >
           <Image
             src={logo}
             alt="BuscaRamos - Logotipo principal"
@@ -102,6 +107,7 @@ export default function MobileHeader() {
                 {user ? (
                   <Link
                     href={ROUTES.PROFILE}
+                    prefetch={false}
                     onClick={closeMenu}
                     className="bg-background text-input border-border hover:bg-primary-foreground hover:text-primary hover:border-primary inline-block w-full rounded-lg border px-4 py-2 text-center text-sm font-medium transition-colors duration-200"
                   >
@@ -127,6 +133,7 @@ export default function MobileHeader() {
                   <Link
                     key={href}
                     href={href}
+                    prefetch={false}
                     onClick={closeMenu}
                     className="bg-background text-input border-border hover:bg-primary-foreground hover:text-primary hover:border-primary inline-block w-full rounded-lg border px-4 py-2 text-center text-sm font-medium transition-colors duration-200"
                   >

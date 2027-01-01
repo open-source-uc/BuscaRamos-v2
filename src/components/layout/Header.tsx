@@ -45,7 +45,7 @@ export default function HeaderPage() {
       <MobileHeader />
 
       {/* Izquierda: título y subtítulo */}
-      <Link className="hidden xl:flex items-center gap-1 shrink-0" href={"/"}>
+      <Link className="hidden xl:flex items-center gap-1 shrink-0" href={"/"} prefetch={false}>
         <Image
           src={logo}
           alt="BuscaRamos - Logotipo principal"
@@ -67,7 +67,7 @@ export default function HeaderPage() {
             {HEADER_LINKS.map(({ label, href }) => (
               <NavigationMenuItem key={href}>
                 <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), NAV_ITEM)}>
-                  <Link href={href} className="hover:bg-muted">
+                  <Link href={href} prefetch={false} className="hover:bg-muted">
                     {label.toUpperCase()}
                   </Link>
                 </NavigationMenuLink>

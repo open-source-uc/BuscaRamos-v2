@@ -26,6 +26,8 @@ export const ROUTES = {
   OSUC: "https://osuc.dev/",
 } as const;
 
+// Los <Link> a estas rutas usan prefetch={false}: la precarga de Next hace varias requests
+// al Worker por cada link visible y agotaba el límite diario de Cloudflare (100.000).
 export const HEADER_LINKS = [
   { label: "Catálogo", href: ROUTES.CATALOG },
   { label: "Reseñas", href: ROUTES.REVIEWS },
