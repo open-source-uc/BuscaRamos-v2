@@ -31,9 +31,24 @@ function resolveDeploymentId(): string | undefined {
   }
 }
 
+const deploymentId = resolveDeploymentId();
+
 const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: true },
-  deploymentId: resolveDeploymentId(),
+  deploymentId,
+  // Desde Next 16.2 el cliente lee el id del deploy en este encabezado. Next lo
+  // agrega solo, pero OpenNext (4.3.1) no lo pone en las páginas estáticas que
+  // sirve desde su caché, y sin él cada navegación recarga la página completa.
+  async headers() {
+    if (!deploymentId) return [];
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "header", key: "rsc", value: "1" }],
+        headers: [{ key: "x-nextjs-deployment-id", value: deploymentId }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
