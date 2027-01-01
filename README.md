@@ -29,9 +29,9 @@ Construido con **Next.js 15**, **Tailwind CSS v4**, y desplegado en **Cloudflare
 ## 📋 Prerrequisitos
 
 - **Node.js** 22+
-- **npm**, **yarn**, **pnpm** o **bun**
+- **pnpm**
 - **Cuenta de Cloudflare** (para deployment y base de datos)
-- **Wrangler CLI** instalado globalmente: `npm install -g wrangler`
+- **Wrangler CLI** instalado globalmente: `pnpm add -g wrangler`
 
 ## ⚙️ Configuración del Proyecto
 
@@ -45,7 +45,7 @@ cd BuscaRamos-v2
 ### 2. Instalar dependencias
 
 ```bash
-npm install
+pnpm install
 ```
 
 ### 3. Configurar Cloudflare
@@ -53,7 +53,7 @@ npm install
 #### Configurar base de datos D1
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 ```bash
@@ -74,27 +74,27 @@ API_SECRET=ALGO_MUY_SECRETO
 
 ```bash
 # Modo desarrollo con Turbopack
-npm run dev
+pnpm run dev
 
 # Desarrollo con preview de Cloudflare Pages
-npm run preview
+pnpm run preview
 ```
 
 Abrir [http://localhost:3000](http://localhost:3000) para ver la aplicación.
 
 ## 📦 Scripts Disponibles
 
-| Script               | Descripción                          |
-| -------------------- | ------------------------------------ |
-| `npm run dev`        | Servidor de desarrollo con Turbopack |
-| `npm run build`      | Build de producción                  |
-| `npm run start`      | Servidor de producción local         |
-| `npm run lint`       | Ejecutar ESLint                      |
-| `npm run lint:fix`   | Ejecutar ESLint con auto-fix         |
-| `npm run cf:build`   | Build para Cloudflare Pages          |
-| `npm run preview`    | Preview local con Wrangler           |
-| `npm run deploy`     | Deploy a Cloudflare Pages            |
-| `npm run cf-typegen` | Generar tipos de Cloudflare          |
+| Script                | Descripción                          |
+| --------------------- | ------------------------------------ |
+| `pnpm run dev`        | Servidor de desarrollo con Turbopack |
+| `pnpm run build`      | Build de producción                  |
+| `pnpm run start`      | Servidor de producción local         |
+| `pnpm run lint`       | Ejecutar ESLint                      |
+| `pnpm run lint:fix`   | Ejecutar ESLint con auto-fix         |
+| `pnpm run cf:build`   | Build para Cloudflare Pages          |
+| `pnpm run preview`    | Preview local con Wrangler           |
+| `pnpm run deploy`     | Deploy a Cloudflare Pages            |
+| `pnpm run cf-typegen` | Generar tipos de Cloudflare          |
 
 ## 🎨 Desarrollo Frontend
 
@@ -171,7 +171,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 1. **Build y deploy:**
 
 ```bash
-npm run deploy
+pnpm run deploy
 ```
 
 2. **Configurar variables de entorno** en Cloudflare Dashboard
@@ -198,10 +198,10 @@ NEXT_PUBLIC_ENVIRONMENT=production
 
 ```bash
 # Verificar código
-npm run lint
+pnpm run lint
 
 # Auto-fix problemas
-npm run lint:fix
+pnpm run lint:fix
 ```
 
 ### Configuración ESLint

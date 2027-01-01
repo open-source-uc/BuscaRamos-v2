@@ -859,7 +859,7 @@ export default function ScheduleCreator() {
                 {ofgByCourse.length > 0 && (
                   <div className="space-y-3">
                     <p className="text-muted-foreground text-xs">
-                      {ofgResults.length} sección{ofgResults.length !== 1 ? "es" : ""} ·{" "}
+                      {ofgResults.length} {ofgResults.length !== 1 ? "secciones" : "sección"} ·{" "}
                       {ofgByCourse.length} curso{ofgByCourse.length !== 1 ? "s" : ""}
                     </p>
                     {ofgByCourse.map(({ sigle, name, sections }) => (

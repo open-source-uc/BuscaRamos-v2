@@ -1,4 +1,6 @@
 export type icsEvent = {
+  /** Identificador estable del bloque: al reimportar, el calendario actualiza el evento en vez de duplicarlo. */
+  uid: string;
   start: Date;
   end: Date;
   summary: string;
@@ -63,7 +65,6 @@ export const VCalendar = (calendarEvents: string) => {
   return calendar;
 };
 
-let event_id = 0;
 export const eventTemplate = (e: icsEvent, s: semester) => {
   // Mapear días de ICS a números de JavaScript (0=domingo, 1=lunes, etc.)
   const dayMap = {
@@ -110,7 +111,7 @@ export const eventTemplate = (e: icsEvent, s: semester) => {
     `DTEND:${toICSDatetime(e.end)}`,
     `RRULE:FREQ=WEEKLY;UNTIL=${toICSDatetime(semesterEndInclusive)};BYDAY=${e.day}`,
     ...(exDateLines ? exDateLines.split("\r\n") : []),
-    `UID:${event_id++}@buscaramos`,
+    `UID:${e.uid}@buscaramos`,
     `DESCRIPTION:${e.description}`,
     `SUMMARY:${e.summary}`,
     ...(e.location ? [`LOCATION:${e.location}`] : []),

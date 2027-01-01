@@ -329,7 +329,7 @@ export default function SectionsCollapsible({
                   {isPending
                     ? "Cargando..."
                     : visibleSectionIds.length > 0
-                      ? `${visibleSectionIds.length} sección${visibleSectionIds.length !== 1 ? "es" : ""} disponible${visibleSectionIds.length !== 1 ? "s" : ""}`
+                      ? `${visibleSectionIds.length} ${visibleSectionIds.length !== 1 ? "secciones" : "sección"} disponible${visibleSectionIds.length !== 1 ? "s" : ""}`
                       : "No hay secciones para este semestre"}
                 </p>
               </div>

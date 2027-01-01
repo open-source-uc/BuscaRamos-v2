@@ -86,7 +86,7 @@ export default function generateICSFromSchedule({
   // Iterar sobre la matriz de horarios
   matrix.forEach((row: ScheduleBlock[][], timeIndex: number) => {
     row.forEach((classes: ScheduleBlock[], dayIndex: number) => {
-      classes.forEach((classInfo: ScheduleBlock) => {
+      classes.forEach((classInfo: ScheduleBlock, classIndex: number) => {
         // Si hay filtro de tipo, solo incluir clases del tipo especificado
         if (filterType && classInfo.type !== filterType) return;
 
@@ -135,7 +135,30 @@ export default function generateICSFromSchedule({
         );
         const location = escapeICSText(scheduleLocation);
 
+        // Número del bloque entre los de igual sección y tipo en este módulo (casi siempre 1)
+        const ordinal = classes
+          .slice(0, classIndex + 1)
+          .filter(
+            (c) =>
+              c.courseId === classInfo.courseId &&
+              c.section === classInfo.section &&
+              c.type === classInfo.type
+          ).length;
+        // La sala no va en el UID: si cambia, el evento se actualiza. encodeURIComponent lo deja en ASCII
+        const uid = encodeURIComponent(
+          [
+            academicSemester.name,
+            classInfo.courseId,
+            classInfo.section,
+            dayLetter,
+            startTimeStr.replace(":", ""),
+            classInfo.type,
+            ordinal,
+          ].join("-")
+        );
+
         const event: icsEvent = {
+          uid,
           start: startDate,
           end: endDate,
           summary,
