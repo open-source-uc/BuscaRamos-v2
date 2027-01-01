@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 };
 
 export default async function CurriculumPage() {
+  // Va primero: lee cookies, y así el build no intenta prerenderizar la página
+  const user = await authenticateUser();
   const programs = getPrograms();
 
   const programsWithCourses = await Promise.all(
@@ -24,7 +26,6 @@ export default async function CurriculumPage() {
     }))
   );
 
-  const user = await authenticateUser();
   const collator = new Intl.Collator("es", { sensitivity: "base" });
 
   const program = programsWithCourses.find(
