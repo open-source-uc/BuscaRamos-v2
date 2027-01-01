@@ -1,4 +1,5 @@
 allowBuilds:
+  "@scarf/scarf": false
   esbuild: true
   sharp: true
   unrs-resolver: false

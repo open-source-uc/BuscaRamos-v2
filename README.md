@@ -145,6 +145,25 @@ import { Card } from "@/components/ui/Card";
 - **Lazy loading** de componentes
 - **Optimización de imágenes** automática de Next.js
 
+## 🤖 API pública y servidor MCP
+
+BuscaRamos expone sus datos de forma pública y de solo lectura, sin autenticación:
+
+- **API REST:** `https://buscaramos.osuc.dev/api/v1` ([documentación](https://buscaramos.osuc.dev/developers), [Swagger](https://buscaramos.osuc.dev/developers/swagger), [OpenAPI](https://buscaramos.osuc.dev/api/v1/openapi.json))
+- **Servidor [MCP](https://modelcontextprotocol.io):** `https://buscaramos.osuc.dev/mcp`, con [instrucciones para estudiantes](https://buscaramos.osuc.dev/chatbots)
+
+Ambos salen de las mismas operaciones, definidas en `src/lib/public-api/operations/`. Al agregar una a `operations/index.ts`, aparece en el MCP, la API, el OpenAPI y la documentación.
+
+Para probar el MCP localmente:
+
+```bash
+pnpm run preview
+npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport http --method tools/list
+```
+
+> [!IMPORTANT]
+> Los datos son públicos: nunca devuelvas `user_id`, `comment_path` ni reseñas reportadas u ocultas. Tampoco quites ni renombres campos de `v1`, porque romperías las apps que ya la usan.
+
 ## 🚀 Deployment
 
 ### Cloudflare Pages

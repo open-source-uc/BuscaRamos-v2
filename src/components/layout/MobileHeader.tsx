@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import logo from "@/public/logos/buscaramos-logo.svg";
-import { ROUTES, HEADER_LINKS, FAQ_SECTIONS } from "@/lib/routes";
+import { ROUTES, HEADER_LINKS, DEVELOPER_SECTIONS, FAQ_SECTIONS } from "@/lib/routes";
 
 export default function MobileHeader() {
   const [isOpen, setIsOpen] = useState(false);
@@ -53,10 +53,7 @@ export default function MobileHeader() {
   }, [isOpen, measureMenuTop]);
 
   return (
-    <header
-      ref={headerRef}
-      className="tablet:hidden border-background flex w-full items-center px-2"
-    >
+    <header ref={headerRef} className="xl:hidden border-background flex w-full items-center px-2">
       <div className="flex w-full justify-between">
         <Link className="flex items-center gap-1 shrink-0 z-110" href={"/"} onClick={closeMenu}>
           <Image
@@ -91,7 +88,7 @@ export default function MobileHeader() {
 
       {isOpen && (
         <div
-          className="tablet:hidden bg-background fixed inset-x-0 bottom-0 z-100 flex flex-col"
+          className="xl:hidden bg-background fixed inset-x-0 bottom-0 z-100 flex flex-col"
           style={{ top: menuTop }}
         >
           {/* Menu content - scrollable */}
@@ -144,6 +141,28 @@ export default function MobileHeader() {
               <h3 className="text-foreground mb-4 text-lg font-semibold">FAQ</h3>
               <div className="space-y-3">
                 {FAQ_SECTIONS.map((section) => (
+                  <a
+                    key={section.title}
+                    href={section.href}
+                    onClick={closeMenu}
+                    className="border-border hover:bg-primary-foreground hover:text-primary hover:border-primary block rounded-md border p-4 transition-colors"
+                  >
+                    <div className="text-foreground text-sm leading-none font-medium">
+                      {section.title}
+                    </div>
+                    <p className="text-muted-foreground mt-2 text-sm leading-snug">
+                      {section.description}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </section>
+
+            {/* Developers section */}
+            <section className="border-border rounded-md border p-6">
+              <h3 className="text-foreground mb-4 text-lg font-semibold">Para desarrolladores</h3>
+              <div className="space-y-3">
+                {DEVELOPER_SECTIONS.map((section) => (
                   <a
                     key={section.title}
                     href={section.href}

@@ -19,6 +19,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "daily",
       priority: 0.9,
     },
+    {
+      url: `${BASE_URL}${ROUTES.CHATBOTS}`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${BASE_URL}${ROUTES.DEVELOPERS}`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     ...sigles.map((sigle) => ({
       url: `${BASE_URL}/${sigle}`,
       changeFrequency: "weekly" as const,
