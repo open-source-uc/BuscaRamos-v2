@@ -99,9 +99,9 @@ export const getCourseSections = defineOperation({
   path: "/courses/{sigle}/sections",
   tag: "Horarios",
   title: "Get course sections",
-  description: `Get a course's sections in a semester: NRC (enrollment number), class times, rooms, campus and total quota. Common class types: CLAS = lecture, AYU = teaching assistant session, LAB = lab, TAL = workshop. ${SEATS_NOTE}`,
+  description: `Get a course's sections in a semester: NRC (enrollment number), class times, rooms and campus. Common class types: CLAS = lecture, AYU = teaching assistant session, LAB = lab, TAL = workshop. ${SEATS_NOTE}`,
   summary: "Obtener las secciones de un curso",
-  docs: "Entrega el NRC, los horarios, las salas y el campus de cada sección. total_quota es la cantidad total de vacantes, no las que quedan disponibles.",
+  docs: "Entrega el NRC, los horarios, las salas y el campus de cada sección.",
   params: { sigle: "Sigla del curso", semester: SEMESTER_DOCS },
   example: "/courses/IIC2233/sections",
   input: z.object({ sigle: sigleSchema, semester: optionalSemester }),
@@ -117,7 +117,6 @@ export const getCourseSections = defineOperation({
         format: z.string().nullable(),
         in_english: z.boolean().nullable(),
         droppable: z.boolean().nullable().meta({ description: "Si se puede retirar" }),
-        total_quota: z.number().nullable(),
         schedule: z.array(moduleWithRoomSchema),
       })
     ),
@@ -144,7 +143,6 @@ export const getCourseSections = defineOperation({
         format: section.format ?? null,
         in_english: section.is_english ?? null,
         droppable: section.is_removable ?? null,
-        total_quota: section.total_quota ?? null,
         schedule: formatSchedule(section.schedule),
       })),
     };

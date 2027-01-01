@@ -176,8 +176,6 @@ export function convertCourseDataToSections(coursesJSON: CourseJSON): CourseSect
         is_english: isEnglish,
         is_removable: isRemovable,
         is_special: isSpecial,
-        total_quota: section.total_quota || undefined,
-        quota: section.quota || undefined,
         name: course.name || undefined,
       };
     }
@@ -241,8 +239,6 @@ export function convertNDJSONToSections(coursesArray: Course[]): CourseSections 
           is_english: isEnglish,
           is_removable: isRemovable,
           is_special: isSpecial,
-          total_quota: section.total_quota || undefined,
-          quota: section.quota || undefined,
           name: course.name || undefined, // Agregar el nombre del curso
         };
       }

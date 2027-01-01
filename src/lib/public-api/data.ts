@@ -63,8 +63,8 @@ export async function loadSemesterSections(semester: string): Promise<CourseSect
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`Error fetching ${semester}.json: HTTP ${res.status}`);
 
-  // El archivo pesa varios MB por el historial de cupos; la conversión conserva
-  // solo los campos de cada sección y el resto queda libre para el GC.
+  // El archivo pesa un par de MB; la conversión conserva solo los campos de cada
+  // sección y el resto queda libre para el GC.
   const value = convertCourseDataToSections((await res.json()) as CourseJSON);
 
   semesterCache.delete(semester);

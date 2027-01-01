@@ -93,8 +93,6 @@ export interface CourseSection {
   is_english?: boolean; // Valor booleano individual de la sección
   is_removable?: boolean; // Valor booleano individual de la sección
   is_special?: boolean; // Valor booleano individual de la sección
-  total_quota?: number;
-  quota?: Record<string, number>;
   name?: string; // Course name for display purposes
 }
 
