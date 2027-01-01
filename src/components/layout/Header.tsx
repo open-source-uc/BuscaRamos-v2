@@ -18,9 +18,13 @@ import {
   navigationMenuTriggerStyle,
   ListItem,
 } from "@/components/layout/NavigationMenu";
-import { ROUTES, HEADER_LINKS, FAQ_SECTIONS } from "@/lib/routes";
+import { ROUTES, HEADER_LINKS, DEVELOPER_SECTIONS, FAQ_SECTIONS } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 import MobileHeader from "@/components/layout/MobileHeader";
 import logo from "@/public/logos/buscaramos-logo.svg";
+
+// Con todos los menús, el padding normal no cabe en notebooks chicos
+const NAV_ITEM = "px-2 min-[1366px]:px-3";
 
 export default function HeaderPage() {
   const router = useRouter();
@@ -39,7 +43,7 @@ export default function HeaderPage() {
       <MobileHeader />
 
       {/* Izquierda: título y subtítulo */}
-      <Link className="hidden tablet:flex items-center gap-1 shrink-0" href={"/"}>
+      <Link className="hidden xl:flex items-center gap-1 shrink-0" href={"/"}>
         <Image
           src={logo}
           alt="BuscaRamos - Logotipo principal"
@@ -55,12 +59,12 @@ export default function HeaderPage() {
         </div>
       </Link>
 
-      <nav className="hidden tablet:flex flex-1 px-4">
+      <nav className="hidden xl:flex flex-1 px-4">
         <NavigationMenu>
           <NavigationMenuList>
             {HEADER_LINKS.map(({ label, href }) => (
               <NavigationMenuItem key={href}>
-                <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
+                <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), NAV_ITEM)}>
                   <Link href={href} className="hover:bg-muted">
                     {label.toUpperCase()}
                   </Link>
@@ -68,7 +72,25 @@ export default function HeaderPage() {
               </NavigationMenuItem>
             ))}
             <NavigationMenuItem>
-              <NavigationMenuTrigger className="data-[state=open]:bg-muted hover:bg-muted">
+              <NavigationMenuTrigger
+                className={cn(NAV_ITEM, "data-[state=open]:bg-muted hover:bg-muted")}
+              >
+                PARA DESARROLLADORES
+              </NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-100 gap-3 p-4 md:w-125 md:grid-cols-2 lg:w-150">
+                  {DEVELOPER_SECTIONS.map((section) => (
+                    <ListItem key={section.title} title={section.title} href={section.href}>
+                      {section.description}
+                    </ListItem>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger
+                className={cn(NAV_ITEM, "data-[state=open]:bg-muted hover:bg-muted")}
+              >
                 FAQ
               </NavigationMenuTrigger>
               <NavigationMenuContent>
@@ -87,7 +109,7 @@ export default function HeaderPage() {
 
       {/* Derecha: botón de perfil */}
       <Button
-        className="hidden tablet:flex shrink-0 font-semibold px-4"
+        className="hidden xl:flex shrink-0 font-semibold px-4"
         size="sm"
         variant="ghost_border"
         onClick={handleGoToProfile}

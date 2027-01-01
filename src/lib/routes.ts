@@ -3,6 +3,11 @@ export const BASE_URL = "https://buscaramos.osuc.dev";
 /** Endpoint MCP público (src/app/mcp/route.ts) */
 export const MCP_URL = `${BASE_URL}/mcp`;
 
+/** API REST pública (src/app/api/v1) */
+export const API_PATH = "/api/v1";
+export const API_URL = `${BASE_URL}${API_PATH}`;
+export const OPENAPI_PATH = `${API_PATH}/openapi.json`;
+
 export const ROUTES = {
   HOME: "/",
   CATALOG: "/catalog",
@@ -10,7 +15,9 @@ export const ROUTES = {
   CURRICULUM: "/curriculum",
   SCHEDULE: "/schedule",
   CONTRIBUTORS: "/contributors",
-  AGENTS: "/agents",
+  CHATBOTS: "/chatbots",
+  DEVELOPERS: "/developers",
+  SWAGGER: "/developers/swagger",
   ABOUT: "https://osuc.dev/about/",
   CONDUCT: "https://osuc.dev/conduct/",
   CONTACT: "mailto:coord@osuc.dev",
@@ -25,6 +32,7 @@ export const HEADER_LINKS = [
   { label: "Mallas", href: ROUTES.CURRICULUM },
   { label: "Horario", href: ROUTES.SCHEDULE },
   { label: "Contribuidores", href: ROUTES.CONTRIBUTORS },
+  { label: "Chatbots", href: ROUTES.CHATBOTS },
 ];
 
 export const FOOTER_SECTIONS = [
@@ -35,7 +43,8 @@ export const FOOTER_SECTIONS = [
       { label: "Catálogo", href: ROUTES.CATALOG },
       { label: "Reseñas", href: ROUTES.REVIEWS },
       { label: "Contribuidores", href: ROUTES.CONTRIBUTORS },
-      { label: "Conecta tu IA", href: ROUTES.AGENTS },
+      { label: "Chatbots", href: ROUTES.CHATBOTS },
+      { label: "Para desarrolladores", href: ROUTES.DEVELOPERS },
     ],
   },
   {
@@ -51,6 +60,29 @@ export const FOOTER_SECTIONS = [
       { label: "Contacto", href: ROUTES.CONTACT },
       { label: "Ayuda", href: ROUTES.HELP },
     ],
+  },
+];
+
+export const DEVELOPER_SECTIONS = [
+  {
+    title: "Documentación",
+    href: ROUTES.DEVELOPERS,
+    description: "Aprende a usar los datos de BuscaRamos en tus proyectos.",
+  },
+  {
+    title: "Swagger",
+    href: ROUTES.SWAGGER,
+    description: "Prueba la API desde tu navegador, sin escribir código.",
+  },
+  {
+    title: "Servidor MCP",
+    href: `${ROUTES.DEVELOPERS}#mcp`,
+    description: "Conecta BuscaRamos a Claude Code, Cursor, VS Code o tu propio agente.",
+  },
+  {
+    title: "Código fuente",
+    href: "https://github.com/open-source-uc/BuscaRamos-v2",
+    description: "Mira cómo está hecho BuscaRamos y ayúdanos a mejorarlo.",
   },
 ];
 

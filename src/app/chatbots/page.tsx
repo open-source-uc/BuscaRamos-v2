@@ -1,29 +1,25 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
-import CopyBlock from "@/components/agents/CopyBlock";
+import CopyBlock from "@/components/ui/CopyBlock";
 import { MCP_URL, ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Conecta tu IA",
+  title: "Chatbots",
   description:
-    "Conecta Claude, ChatGPT o tu editor a BuscaRamos para buscar ramos, leer reseñas y armar tu horario conversando.",
-  alternates: { canonical: ROUTES.AGENTS },
+    "Conecta ChatGPT o Claude a BuscaRamos para buscar ramos, leer reseñas y armar tu horario conversando.",
+  alternates: { canonical: ROUTES.CHATBOTS },
 };
 
 const EXAMPLES = [
   "Busco un OFG de Artes en San Joaquín que tenga buenas reseñas y poca carga.",
+  "Ya tengo la sección 1 de IIC2133. ¿Qué OFG me cabe en el horario?",
+  "¿Qué OFG tienen peores reseñas y de qué se quejan?",
   "¿Qué opinan los estudiantes de IIC2233? ¿Qué ramos necesito antes de tomarlo?",
   "Ármame un horario sin topes con IIC2133, IIC2413 y MAT1620.",
   "¿Qué me toca el tercer semestre de la malla de LICC?",
 ];
-
-const cursorConfig = JSON.stringify({ mcpServers: { buscaramos: { url: MCP_URL } } }, null, 2);
-const vsCodeConfig = JSON.stringify(
-  { servers: { buscaramos: { type: "http", url: MCP_URL } } },
-  null,
-  2
-);
 
 function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -49,14 +45,14 @@ function ClientCard({ name, children }: { name: string; children: ReactNode }) {
 
 const STEPS_CLASS = "list-decimal space-y-2 pl-5";
 
-export default function AgentsPage() {
+export default function ChatbotsPage() {
   return (
     <main className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8">
       <header className="space-y-3">
-        <h1 className="text-foreground text-3xl font-bold">Conecta tu IA a BuscaRamos</h1>
+        <h1 className="text-foreground text-3xl font-bold">Conecta tu chatbot a BuscaRamos</h1>
         <p className="text-muted-foreground max-w-3xl">
-          Tu asistente de IA puede buscar ramos, leer reseñas y armarte un horario sin topes con los
-          datos de BuscaRamos. Es gratis y no necesitas iniciar sesión, solo copia esta dirección:
+          Pregúntale a ChatGPT o Claude qué ramos tomar, y te responderá con las reseñas y horarios
+          de BuscaRamos. Es gratis y no necesitas iniciar sesión, solo copia esta dirección:
         </p>
         <div className="max-w-xl">
           <CopyBlock text={MCP_URL} label="Copiar dirección" />
@@ -65,27 +61,9 @@ export default function AgentsPage() {
 
       <section className="border-border overflow-hidden rounded-md border">
         <div className="border-border border-b px-6 py-6">
-          <h2 className="text-foreground text-2xl font-bold">¿Qué IA usas?</h2>
+          <h2 className="text-foreground text-2xl font-bold">¿Cuál usas?</h2>
         </div>
         <div className="desktop:grid-cols-2 grid grid-cols-1 gap-6 p-6">
-          <ClientCard name="Claude">
-            <ol className={STEPS_CLASS}>
-              <li>
-                Entra a tus{" "}
-                <ExternalLink href="https://claude.ai/customize/connectors">
-                  conectores de Claude
-                </ExternalLink>
-                .
-              </li>
-              <li>Elige la opción para agregar un conector personalizado.</li>
-              <li>Ponle BuscaRamos, pega la dirección y confirma.</li>
-            </ol>
-            <p>
-              Si tu cuenta es de un plan Team o Enterprise, tendrás que pedirle a quien la
-              administra que lo agregue.
-            </p>
-          </ClientCard>
-
           <ClientCard name="ChatGPT">
             <ol className={STEPS_CLASS}>
               <li>
@@ -101,32 +79,21 @@ export default function AgentsPage() {
             </ol>
           </ClientCard>
 
-          <ClientCard name="Claude Code">
-            <p>Pega este comando en tu terminal:</p>
-            <CopyBlock
-              text={`claude mcp add --transport http buscaramos ${MCP_URL}`}
-              label="Copiar comando"
-            />
-          </ClientCard>
-
-          <ClientCard name="Cursor">
+          <ClientCard name="Claude">
+            <ol className={STEPS_CLASS}>
+              <li>
+                Entra a tus{" "}
+                <ExternalLink href="https://claude.ai/customize/connectors">
+                  conectores de Claude
+                </ExternalLink>
+                .
+              </li>
+              <li>Elige la opción para agregar un conector personalizado.</li>
+              <li>Ponle BuscaRamos, pega la dirección y confirma.</li>
+            </ol>
             <p>
-              Agrega esto a <code>~/.cursor/mcp.json</code>:
-            </p>
-            <CopyBlock text={cursorConfig} label="Copiar configuración de Cursor" />
-          </ClientCard>
-
-          <ClientCard name="VS Code">
-            <p>
-              Agrega esto a <code>.vscode/mcp.json</code> en tu proyecto:
-            </p>
-            <CopyBlock text={vsCodeConfig} label="Copiar configuración de VS Code" />
-          </ClientCard>
-
-          <ClientCard name="¿Usas otra?">
-            <p>
-              Si tu app te deja agregar servidores MCP remotos, pega la misma dirección y elige HTTP
-              si te pregunta por el tipo de conexión.
+              Si tu cuenta es de un plan Team o Enterprise, tendrás que pedirle a quien la
+              administra que lo agregue.
             </p>
           </ClientCard>
         </div>
@@ -151,13 +118,20 @@ export default function AgentsPage() {
       <section className="text-muted-foreground max-w-3xl space-y-2 text-sm">
         <h2 className="text-foreground text-lg font-semibold">Antes de inscribir tus ramos</h2>
         <p>
-          Las IA se equivocan, así que revisa los horarios y los cupos en{" "}
+          Los chatbots se equivocan, así que revisa los horarios y los cupos en{" "}
           <ExternalLink href="https://buscacursos.uc.cl/">Buscacursos</ExternalLink> antes de
           decidir.
         </p>
         <p>
-          Tu IA podrá leer las reseñas, pero no verá quién las escribió ni podrá publicar, votar o
-          cambiar nada por ti.
+          Tu chatbot podrá leer las reseñas, pero no verá quién las escribió ni podrá publicar,
+          votar o cambiar nada por ti.
+        </p>
+        <p>
+          ¿Programas? Revisa cómo conectar tu editor o usar la API en{" "}
+          <Link href={ROUTES.DEVELOPERS} className="text-primary underline underline-offset-4">
+            Para desarrolladores
+          </Link>
+          .
         </p>
       </section>
     </main>

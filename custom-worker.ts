@@ -3,7 +3,16 @@
 import handler from "./.open-next/worker.js";
 
 export default {
-  fetch: handler.fetch,
+  fetch(request: Request, env: CloudflareEnv, ctx: ExecutionContext): Promise<Response> {
+    // Next redirige /mcp/ a /mcp, pero los navegadores rechazan un preflight de
+    // CORS que redirige, así que se atiende directo.
+    const url = new URL(request.url);
+    if (url.pathname === "/mcp/") {
+      url.pathname = "/mcp";
+      request = new Request(url, request);
+    }
+    return handler.fetch(request, env, ctx);
+  },
 
   async scheduled(controller: ScheduledController, env: CloudflareEnv, ctx: ExecutionContext) {
     console.log(`Cron ${controller.cron} triggered`);

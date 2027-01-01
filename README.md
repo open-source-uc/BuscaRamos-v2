@@ -145,21 +145,16 @@ import { Card } from "@/components/ui/Card";
 - **Lazy loading** de componentes
 - **Optimización de imágenes** automática de Next.js
 
-## 🤖 Servidor MCP
+## 🤖 API pública y servidor MCP
 
-BuscaRamos tiene un servidor [MCP](https://modelcontextprotocol.io) público y de solo lectura en `https://buscaramos.osuc.dev/mcp`, para que los asistentes de IA consulten los datos de la plataforma. No requiere autenticación. Las instrucciones para estudiantes están en [`/agents`](https://buscaramos.osuc.dev/agents).
+BuscaRamos expone sus datos de forma pública y de solo lectura, sin autenticación:
 
-| Herramienta                     | Qué entrega                                             |
-| ------------------------------- | ------------------------------------------------------- |
-| `search_courses`                | Búsqueda de cursos con filtros y orden                  |
-| `list_filter_values`            | Valores válidos para cada filtro                        |
-| `get_course`                    | Detalle, requisitos, equivalencias y resumen de reseñas |
-| `get_course_reviews`            | Reseñas paginadas, sin datos de quien las escribió      |
-| `get_course_sections`           | Secciones, NRC, horarios y salas de un semestre         |
-| `build_schedule`                | Combinaciones de secciones sin topes                    |
-| `list_programs` / `get_program` | Mallas disponibles y sus cursos por semestre            |
+- **API REST:** `https://buscaramos.osuc.dev/api/v1` ([documentación](https://buscaramos.osuc.dev/developers), [Swagger](https://buscaramos.osuc.dev/developers/swagger), [OpenAPI](https://buscaramos.osuc.dev/api/v1/openapi.json))
+- **Servidor [MCP](https://modelcontextprotocol.io):** `https://buscaramos.osuc.dev/mcp`, con [instrucciones para estudiantes](https://buscaramos.osuc.dev/chatbots)
 
-El código está en `src/lib/mcp/` y la ruta en `src/app/mcp/route.ts`. Para probarlo localmente:
+Ambos salen de las mismas operaciones, definidas en `src/lib/public-api/operations/`. Al agregar una a `operations/index.ts`, aparece en el MCP, la API, el OpenAPI y la documentación.
+
+Para probar el MCP localmente:
 
 ```bash
 pnpm run preview
@@ -167,7 +162,7 @@ npx @modelcontextprotocol/inspector --cli http://localhost:8787/mcp --transport 
 ```
 
 > [!IMPORTANT]
-> El endpoint es público: nunca devuelvas `user_id`, `comment_path` ni reseñas reportadas u ocultas.
+> Los datos son públicos: nunca devuelvas `user_id`, `comment_path` ni reseñas reportadas u ocultas. Tampoco quites ni renombres campos de `v1`, porque romperías las apps que ya la usan.
 
 ## 🚀 Deployment
 

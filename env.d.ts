@@ -8,7 +8,7 @@ declare namespace Cloudflare {
     R2PUBLIC: R2Bucket;
     DB: D1Database;
     ASSETS: Fetcher;
-    MCP_RATE_LIMITER: RateLimit;
+    PUBLIC_RATE_LIMITER: RateLimit;
     API_SECRET: string;
     STATIC_DATA_BASE_URL: string;
     CLOUDFLARE_API_TOKEN: string;

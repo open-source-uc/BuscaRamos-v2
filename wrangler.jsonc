@@ -50,9 +50,9 @@
   ],
   "ratelimits": [
     {
-      // Límite por IP del endpoint /mcp. Es holgado porque los asistentes
+      // Límite por IP de /mcp y /api/v1, por separado. Es holgado porque los asistentes
       // alojados (Claude, ChatGPT) comparten IPs entre muchos usuarios.
-      "name": "MCP_RATE_LIMITER",
+      "name": "PUBLIC_RATE_LIMITER",
       "namespace_id": "2001",
       "simple": { "limit": 300, "period": 60 },
     },

@@ -32,9 +32,9 @@ export default function CopyBlock({ text, label }: { text: string; label: string
         aria-label={copied ? "Copiado" : label}
       >
         {copied ? (
-          <Check className="h-4 w-4" aria-hidden="true" />
+          <Check className="h-4 w-4 fill-none" fillOpacity={0} aria-hidden="true" />
         ) : (
-          <Copy className="h-4 w-4" aria-hidden="true" />
+          <Copy className="h-4 w-4 fill-none" fillOpacity={0} aria-hidden="true" />
         )}
       </Button>
     </div>
