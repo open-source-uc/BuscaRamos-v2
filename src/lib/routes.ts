@@ -31,8 +31,8 @@ export const HEADER_LINKS = [
   { label: "Reseñas", href: ROUTES.REVIEWS },
   { label: "Mallas", href: ROUTES.CURRICULUM },
   { label: "Horario", href: ROUTES.SCHEDULE },
-  { label: "Contribuidores", href: ROUTES.CONTRIBUTORS },
   { label: "Chatbots", href: ROUTES.CHATBOTS },
+  { label: "Contribuidores", href: ROUTES.CONTRIBUTORS },
 ];
 
 export const FOOTER_SECTIONS = [

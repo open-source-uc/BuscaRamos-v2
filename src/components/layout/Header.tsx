@@ -25,6 +25,8 @@ import logo from "@/public/logos/buscaramos-logo.svg";
 
 // Con todos los menús, el padding normal no cabe en notebooks chicos
 const NAV_ITEM = "px-2 min-[1366px]:px-3";
+// Alineado a la derecha de su botón para no salirse de la pantalla
+const NAV_DROPDOWN = "left-auto right-0";
 
 export default function HeaderPage() {
   const router = useRouter();
@@ -60,7 +62,7 @@ export default function HeaderPage() {
       </Link>
 
       <nav className="hidden xl:flex flex-1 px-4">
-        <NavigationMenu>
+        <NavigationMenu viewport={false}>
           <NavigationMenuList>
             {HEADER_LINKS.map(({ label, href }) => (
               <NavigationMenuItem key={href}>
@@ -75,11 +77,11 @@ export default function HeaderPage() {
               <NavigationMenuTrigger
                 className={cn(NAV_ITEM, "data-[state=open]:bg-muted hover:bg-muted")}
               >
-                PARA DESARROLLADORES
+                FAQ
               </NavigationMenuTrigger>
-              <NavigationMenuContent>
+              <NavigationMenuContent className={NAV_DROPDOWN}>
                 <ul className="grid w-100 gap-3 p-4 md:w-125 md:grid-cols-2 lg:w-150">
-                  {DEVELOPER_SECTIONS.map((section) => (
+                  {FAQ_SECTIONS.map((section) => (
                     <ListItem key={section.title} title={section.title} href={section.href}>
                       {section.description}
                     </ListItem>
@@ -91,11 +93,11 @@ export default function HeaderPage() {
               <NavigationMenuTrigger
                 className={cn(NAV_ITEM, "data-[state=open]:bg-muted hover:bg-muted")}
               >
-                FAQ
+                PARA DESARROLLADORES
               </NavigationMenuTrigger>
-              <NavigationMenuContent>
+              <NavigationMenuContent className={NAV_DROPDOWN}>
                 <ul className="grid w-100 gap-3 p-4 md:w-125 md:grid-cols-2 lg:w-150">
-                  {FAQ_SECTIONS.map((section) => (
+                  {DEVELOPER_SECTIONS.map((section) => (
                     <ListItem key={section.title} title={section.title} href={section.href}>
                       {section.description}
                     </ListItem>

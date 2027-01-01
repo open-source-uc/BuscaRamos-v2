@@ -136,11 +136,11 @@ export default function MobileHeader() {
               </div>
             </section>
 
-            {/* Developers section */}
+            {/* FAQ section */}
             <section className="border-border rounded-md border p-6">
-              <h3 className="text-foreground mb-4 text-lg font-semibold">Para desarrolladores</h3>
+              <h3 className="text-foreground mb-4 text-lg font-semibold">FAQ</h3>
               <div className="space-y-3">
-                {DEVELOPER_SECTIONS.map((section) => (
+                {FAQ_SECTIONS.map((section) => (
                   <a
                     key={section.title}
                     href={section.href}
@@ -158,11 +158,11 @@ export default function MobileHeader() {
               </div>
             </section>
 
-            {/* FAQ section */}
+            {/* Developers section */}
             <section className="border-border rounded-md border p-6">
-              <h3 className="text-foreground mb-4 text-lg font-semibold">FAQ</h3>
+              <h3 className="text-foreground mb-4 text-lg font-semibold">Para desarrolladores</h3>
               <div className="space-y-3">
-                {FAQ_SECTIONS.map((section) => (
+                {DEVELOPER_SECTIONS.map((section) => (
                   <a
                     key={section.title}
                     href={section.href}
