@@ -4,3 +4,11 @@ allowBuilds:
   sharp: true
   unrs-resolver: false
   workerd: true
+# Herramientas de desarrollo que fijan versiones con alertas de seguridad.
+# Se puede quitar cada línea cuando el paquete que la usa se actualice.
+overrides:
+  fast-xml-parser@5: ^5.12.1
+  glob@14: ^15.0.14
+  minimatch@10: ^11.0.8
+  terser@5: ^5.51.3
+  ws@8: ^8.23.4
