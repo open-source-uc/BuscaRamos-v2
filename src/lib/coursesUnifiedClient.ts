@@ -14,7 +14,7 @@ let mapPromise: Promise<CoursesUnifiedMap> | null = null;
 
 export function loadCoursesUnified(): Promise<CoursesUnifiedMap> {
   if (!mapPromise) {
-    mapPromise = fetch(COURSES_UNIFIED_URL, { cache: "force-cache" })
+    mapPromise = fetch(COURSES_UNIFIED_URL)
       .then((res) => {
         if (!res.ok) {
           throw new Error(`Error fetching courses-unified.json: HTTP ${res.status}`);

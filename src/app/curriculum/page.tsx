@@ -1,8 +1,18 @@
+import type { Metadata } from "next";
 import ProgramCurriculum from "@/components/curriculum/ProgramCurriculum";
 import ProgramTable from "@/components/curriculum/ProgramTable";
 import { authenticateUser } from "@/lib/auth/auth";
 import { getProgramWithCourses } from "@/lib/programCurriculum";
 import { getPrograms } from "@/lib/programs";
+import { ROUTES } from "@/lib/routes";
+
+export const metadata: Metadata = {
+  title: "Mallas curriculares",
+  description: "Explora las mallas de las carreras UC y revisa las reseñas de cada ramo.",
+  alternates: {
+    canonical: ROUTES.CURRICULUM,
+  },
+};
 
 export default async function CurriculumPage() {
   const programs = getPrograms();

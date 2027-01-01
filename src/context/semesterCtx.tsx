@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { computeCurrentSemester } from "@/lib/currentSemester";
+import { LATEST_SEMESTER } from "@/lib/semesters";
 
 interface SemesterContextValue {
   currentSemester: string;
@@ -9,12 +9,12 @@ interface SemesterContextValue {
 }
 
 const SemesterContext = createContext<SemesterContextValue>({
-  currentSemester: computeCurrentSemester(),
+  currentSemester: LATEST_SEMESTER,
   setCurrentSemester: () => {},
 });
 
 export function SemesterProvider({ children }: { children: ReactNode }) {
-  const [currentSemester, setCurrentSemester] = useState(computeCurrentSemester);
+  const [currentSemester, setCurrentSemester] = useState<string>(LATEST_SEMESTER);
   return (
     <SemesterContext.Provider value={{ currentSemester, setCurrentSemester }}>
       {children}
@@ -22,7 +22,7 @@ export function SemesterProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Devuelve el semestre actual. Se inicializa por fecha y se actualiza con datos NDJSON. */
+/** Devuelve el semestre que se está planificando: el último publicado. Se actualiza con datos NDJSON. */
 export function useCurrentSemester(): string {
   return useContext(SemesterContext).currentSemester;
 }

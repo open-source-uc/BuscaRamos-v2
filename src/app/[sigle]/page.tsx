@@ -9,6 +9,7 @@ import {
   getSentimentLabel,
   getWorkloadLabel,
 } from "@/lib/courseStats";
+import { CourseNameMapProvider } from "@/context/courseNameMapCtx";
 import { getCourseStats } from "@/lib/courses";
 import { getCourseStaticData } from "@/lib/coursesStaticData";
 import { AttendanceIcon, Sentiment, ThumbUpIcon, WorkloadIcon } from "@/components/icons";
@@ -36,7 +37,7 @@ export async function generateMetadata({
 
   if (!data) {
     return {
-      title: "Curso no encontrado - BuscaRamos",
+      title: "Curso no encontrado",
       description: "El curso solicitado no se encuentra en nuestro catálogo.",
     };
   }
@@ -47,7 +48,7 @@ export async function generateMetadata({
     ? calculatePositivePercentage(stats.likes, stats.superlikes, stats.dislikes)
     : 0;
   const totalReviews = stats ? stats.likes + stats.superlikes + stats.dislikes : 0;
-  const title = `${course.sigle} - ${course.name} | BuscaRamos`;
+  const title = `${course.sigle} - ${course.name}`;
   const description = `${course.name} (${course.sigle}) - ${course.description ? course.description.substring(0, 120) + "..." : "Información del curso"} | ${totalReviews} reseñas de estudiantes | ${positivePercentage}% recomendación`;
 
   return {
@@ -194,7 +195,9 @@ export default async function CoursePage({ params }: { params: Promise<{ sigle: 
         </div>
       </section>
 
-      <CourseRelationsSections course={course} />
+      <CourseNameMapProvider>
+        <CourseRelationsSections course={course} />
+      </CourseNameMapProvider>
 
       <CourseReviewsSection course={course} totalReviews={totalReviews} />
     </main>

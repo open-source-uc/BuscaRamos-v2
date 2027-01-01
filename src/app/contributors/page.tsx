@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -6,6 +7,15 @@ import acknowledgements from "@/data/acknowledgments.json";
 
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import ContributeCard from "@/components/contributors/ContributeCard";
+import { ROUTES } from "@/lib/routes";
+
+export const metadata: Metadata = {
+  title: "Contribuidores",
+  description: "Conoce a los estudiantes que hacen posible BuscaRamos y cómo sumarte.",
+  alternates: {
+    canonical: ROUTES.CONTRIBUTORS,
+  },
+};
 
 type Contributor = {
   name: string;

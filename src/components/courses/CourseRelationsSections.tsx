@@ -32,7 +32,11 @@ export default function CourseRelationsSections({ course }: { course: CourseStat
         className="mt-8"
         loading={loading}
       />
-      <SectionsCollapsible className="mt-8" courseSigle={course.sigle} />
+      <SectionsCollapsible
+        className="mt-8"
+        courseSigle={course.sigle}
+        lastSemester={course.last_semester}
+      />
     </>
   );
 }

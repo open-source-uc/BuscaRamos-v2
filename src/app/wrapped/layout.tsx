@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Wrapped 2026-1 | BuscaRamos",
+  title: "Wrapped 2026-1",
   description: "Tu semestre universitario en 8 slides",
 };
 

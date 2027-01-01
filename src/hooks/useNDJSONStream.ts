@@ -8,47 +8,28 @@ export function useNDJSONStream<T = unknown>(url: string) {
   useEffect(() => {
     let abort = false;
 
-    async function fetchStream() {
+    async function fetchRows() {
       setLoading(true);
       setError(null);
       setData([]);
 
       try {
         const res = await fetch(url);
-        if (!res.body) throw new Error("La respuesta no tiene body.");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-        const reader = res.body.getReader();
-        const decoder = new TextDecoder();
-        let buffer = "";
-
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-
-          buffer += decoder.decode(value, { stream: true });
-
-          const lines = buffer.split("\n");
-          buffer = lines.pop() || "";
-
-          for (const line of lines) {
-            if (!line.trim()) continue;
-            try {
-              const json = JSON.parse(line) as T;
-              if (!abort) setData((prev) => [...prev, json]);
-            } catch {
-              console.warn("Línea inválida NDJSON:", line);
-            }
-          }
-        }
-
-        if (buffer.trim()) {
+        // Se guarda todo de una vez: actualizar el estado por cada línea copiaba
+        // el arreglo completo miles de veces y congelaba los celulares.
+        const rows: T[] = [];
+        for (const line of (await res.text()).split("\n")) {
+          if (!line.trim()) continue;
           try {
-            const json = JSON.parse(buffer) as T;
-            if (!abort) setData((prev) => [...prev, json]);
+            rows.push(JSON.parse(line) as T);
           } catch {
-            console.warn("Última línea inválida:", buffer);
+            console.warn("Línea inválida NDJSON:", line);
           }
         }
+
+        if (!abort) setData(rows);
       } catch (err) {
         if (!abort) setError(err as Error);
       } finally {
@@ -56,7 +37,7 @@ export function useNDJSONStream<T = unknown>(url: string) {
       }
     }
 
-    fetchStream();
+    fetchRows();
 
     return () => {
       abort = true;

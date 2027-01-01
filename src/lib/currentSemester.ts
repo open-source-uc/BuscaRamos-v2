@@ -1,16 +1,20 @@
 import type { CourseSection } from "../types/types";
 
 /**
- * Calcula el semestre actual basado en la fecha del sistema.
+ * Calcula el semestre actual basado en la fecha de hoy en Chile.
  * Semestre 1: marzo–julio · Semestre 2: agosto–diciembre · TAV (3): enero–febrero
  */
 export function computeCurrentSemester(): string {
-  const now = new Date();
-  const month = now.getMonth() + 1; // 1-12
-  const year = now.getFullYear();
-  const day = now.getDate();
-  // Override hardcodeado: desde el 8 de julio hasta fin de septiembre de 2026 -> 2026-2
-  if (year === 2026 && ((month === 7 && day >= 8) || month === 8 || month === 9)) return "2026-2";
+  // Siempre en hora de Chile: el servidor corre en UTC y en los cambios de semestre
+  // mostraba un texto distinto al del navegador (error de hidratación de React).
+  const [year, month] = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Santiago",
+    year: "numeric",
+    month: "2-digit",
+  })
+    .format(new Date())
+    .split("-")
+    .map(Number);
   if (month >= 3 && month <= 7) return `${year}-1`;
   if (month >= 8) return `${year}-2`;
   // enero o febrero: TAV del año anterior

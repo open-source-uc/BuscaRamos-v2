@@ -1,8 +1,6 @@
-"use client";
-
 import { Pill } from "@/components/ui/Pill";
 import { LocationIcon } from "@/components/icons/Icons";
-import { useCurrentSemester } from "@/context/semesterCtx";
+import { isCurrentlyOffered } from "@/lib/semesters";
 
 interface CourseCampusesProps {
   campus: string[];
@@ -10,13 +8,13 @@ interface CourseCampusesProps {
 }
 
 export default function CourseCampuses({ campus, lastSemester }: CourseCampusesProps) {
-  const currentSemester = useCurrentSemester();
   if (!campus || campus.length === 0) {
     return null;
   }
 
-  const prefixText =
-    lastSemester === currentSemester ? "Actualmente ofrecido en" : "Previamente ofrecido en";
+  const prefixText = isCurrentlyOffered(lastSemester)
+    ? "Actualmente ofrecido en"
+    : "Previamente ofrecido en";
 
   const campusText = campus.join(", ");
 

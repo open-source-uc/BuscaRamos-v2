@@ -20,8 +20,7 @@ import { useEffect, useMemo } from "react";
 import { InputWithButton } from "../ui/InputWithButton";
 import { NumericInput } from "../ui/NumericInput";
 import { SelectInput } from "../ui/SelectInput";
-import { parseSemester } from "@/lib/currentSemester";
-import { useCurrentSemester } from "@/context/semesterCtx";
+import { computeCurrentSemester, parseSemester } from "@/lib/currentSemester";
 import Link from "next/link";
 import TrashButton from "./TrashButton";
 import { toast } from "sonner";
@@ -47,7 +46,7 @@ export default function FormReview({
     toast.error(state.message);
   }, [state]);
 
-  const currentSemester = useCurrentSemester();
+  const currentSemester = computeCurrentSemester();
   const isEditMode = useMemo(() => !!initialValues, [initialValues]);
   const currentYear = parseSemester(currentSemester).year;
 

@@ -123,7 +123,9 @@ export async function regenerateCoursesScoreNdjson(
 
   await env.R2PUBLIC.put(NDJSON_KEY, ndjson, {
     httpMetadata: {
-      contentType: "application/x-ndjson; charset=utf-8",
+      // No es application/x-ndjson porque Cloudflare no comprime ese tipo: así baja de 3,8 MB a ~0,2 MB
+      contentType: "application/json; charset=utf-8",
+      cacheControl: "public, max-age=3600",
     },
   });
 

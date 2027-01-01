@@ -1,7 +1,7 @@
 "use client";
 
 import { Pill } from "@/components/ui/Pill";
-import { useCurrentSemester } from "@/context/semesterCtx";
+import { isCurrentlyOffered } from "@/lib/semesters";
 import { LocationIcon } from "@/components/icons/Icons";
 
 interface TableCourseCampusesProps {
@@ -16,14 +16,13 @@ export default function TableCourseCampuses({
   variant = "default",
 }: TableCourseCampusesProps) {
   // Filter out empty strings and null/undefined values
-  const currentSemester = useCurrentSemester();
   const validCampus = campus?.filter((campusItem) => campusItem && campusItem.trim() !== "") || [];
 
   if (validCampus.length === 0) {
     return <div></div>;
   }
 
-  const isCurrent = lastSemester === currentSemester;
+  const isCurrent = isCurrentlyOffered(lastSemester);
   const prefixText = isCurrent ? "Actualmente ofrecido en" : "Previamente ofrecido en";
   const pillVariant = isCurrent ? "blue" : "red";
 

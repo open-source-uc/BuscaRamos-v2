@@ -29,7 +29,7 @@ export async function generateMetadata({
 
   if (!data.success) {
     return {
-      title: "Reseña no encontrada - BuscaRamos",
+      title: "Reseña no encontrada",
       description: "La reseña solicitada no se encuentra disponible.",
     };
   }
@@ -38,7 +38,7 @@ export async function generateMetadata({
 
   if (!review) {
     return {
-      title: "Reseña no encontrada - BuscaRamos",
+      title: "Reseña no encontrada",
       description: "La reseña solicitada no se encuentra disponible.",
     };
   }
@@ -50,7 +50,7 @@ export async function generateMetadata({
 
   if (!course) {
     return {
-      title: "Curso no encontrado - BuscaRamos",
+      title: "Curso no encontrado",
       description: "El curso asociado a esta reseña no se encuentra disponible.",
     };
   }
@@ -70,7 +70,7 @@ export async function generateMetadata({
 
   const sentimentText = getSentimentText(review.like_dislike);
 
-  const title = `${sentimentText} | ${course.sigle} - ${course.name} | BuscaRamos`;
+  const title = `${sentimentText} | ${course.sigle} - ${course.name}`;
   const description = reviewSnippet ?? "Reseña no disponible";
 
   return {

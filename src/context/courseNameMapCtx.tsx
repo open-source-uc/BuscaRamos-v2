@@ -26,7 +26,6 @@ export function CourseNameMapProvider({ children }: { children: ReactNode }) {
     async function loadCourseNameMap() {
       try {
         const response = await fetch(COURSE_NAME_MAP_URL, {
-          cache: "force-cache",
           signal: controller.signal,
         });
 

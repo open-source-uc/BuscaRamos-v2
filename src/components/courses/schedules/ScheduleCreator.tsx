@@ -50,15 +50,12 @@ import generateICSFromSchedule from "@/lib/generateICSFromSchedule";
 import { Search } from "@/components/search/SearchInput";
 import { useFuse } from "@/hooks/useFuse";
 import { DropdownMenu, DropdownMenuItem } from "@/components/ui/DropdownMenu";
-import { useCurrentSemester } from "@/context/semesterCtx";
+import { LATEST_SEMESTER, SEMESTERS, getSemesterLabel, type ValidSemester } from "@/lib/semesters";
 import { CourseFilters } from "@/components/ui/CourseFilters";
 import ScheduleModuleFilter from "@/components/courses/schedules/ScheduleModuleFilter";
 import { applyCourseScoreFilters } from "@/lib/courseScoreFilters";
 import { courseHasSectionWithinScheduleModules } from "@/lib/scheduleModuleFilter";
-import SectionsCollapsible, {
-  SEMESTERS,
-  type ValidSemester,
-} from "@/components/courses/schedules/SectionsCollapsible";
+import SectionsCollapsible from "@/components/courses/schedules/SectionsCollapsible";
 const ConflictResolver = dynamic(() => import("@/components/courses/schedules/ConflictResolver"), {
   ssr: false,
 });
@@ -366,11 +363,7 @@ function ScheduleGrid({
 
 // Main component
 export default function ScheduleCreator() {
-  const currentSemester = useCurrentSemester();
-  const defaultSemester =
-    (SEMESTERS.find((s) => s <= currentSemester) as ValidSemester | undefined) ?? SEMESTERS[0];
-
-  const [selectedSemester, setSelectedSemester] = useState<ValidSemester>(defaultSemester);
+  const [selectedSemester, setSelectedSemester] = useState<ValidSemester>(LATEST_SEMESTER);
   const [selectedCourses, setSelectedCourses] = useState<string[]>([]);
   const [isShuffling, setIsShuffling] = useState(false);
   const [hiddenCourses, setHiddenCourses] = useState<string[]>([]);
@@ -670,7 +663,7 @@ export default function ScheduleCreator() {
 
   const semesterOptions: ComboboxOption[] = SEMESTERS.map((s) => ({
     value: s,
-    label: s === currentSemester ? `${s} (actual)` : s,
+    label: getSemesterLabel(s),
   }));
 
   return (
@@ -1003,7 +996,11 @@ export default function ScheduleCreator() {
                   >
                     <DropdownMenuItem
                       onClick={() =>
-                        generateICSFromSchedule({ matrix: scheduleMatrix, hiddenCourses })
+                        generateICSFromSchedule({
+                          matrix: scheduleMatrix,
+                          semester: selectedSemester,
+                          hiddenCourses,
+                        })
                       }
                     >
                       Exportar todo
@@ -1014,6 +1011,7 @@ export default function ScheduleCreator() {
                         onClick={() =>
                           generateICSFromSchedule({
                             matrix: scheduleMatrix,
+                            semester: selectedSemester,
                             hiddenCourses,
                             filterType: type,
                           })

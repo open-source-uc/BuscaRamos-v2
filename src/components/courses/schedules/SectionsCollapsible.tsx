@@ -29,22 +29,8 @@ import {
   getClassTypeColor,
   getClassTypeShort,
 } from "@/components/courses/schedules/ScheduleLegend";
-import { useCurrentSemester } from "@/context/semesterCtx";
-import { staticDataClient } from "@/lib/static-data-api/client";
-import QuotaHistorySection, { type QuotaTimeline } from "@/components/courses/QuotaHistorySection";
+import { LATEST_SEMESTER, SEMESTERS, getSemesterLabel, type ValidSemester } from "@/lib/semesters";
 import { sectionFitsScheduleModuleFilter } from "@/lib/scheduleModuleFilter";
-
-// Semestres válidos extraídos del tipo generado para /data/quota/{sigle}
-export const SEMESTERS = [
-  "2026-2",
-  "2026-1",
-  "2025-2",
-  "2025-1",
-  "2024-3",
-  "2024-2",
-  "2024-1",
-] as const;
-export type ValidSemester = (typeof SEMESTERS)[number];
 
 async function fetchSemesterSections(semester: string, sigle: string): Promise<CourseSections> {
   const res = await fetch(`https://public.osuc.dev/${semester}.json`);
@@ -52,14 +38,6 @@ async function fetchSemesterSections(semester: string, sigle: string): Promise<C
   const data = (await res.json()) as Record<string, { sections?: unknown }>;
   const courseData = data[sigle] as Course;
   return courseData?.sections ? convertCourseDataToSections({ [sigle]: courseData }) : {};
-}
-
-async function fetchQuotaTimeline(semester: ValidSemester, sigle: string): Promise<QuotaTimeline> {
-  const { data } = await staticDataClient.GET("/data/quota/{sigle}", {
-    // @ts-expect-error: The static data API client types don't yet support query parameters, but the endpoint does accept them.
-    params: { path: { sigle }, query: { semester } },
-  });
-  return (data?.quota ?? {}) as QuotaTimeline;
 }
 
 function ScheduleGrid({
@@ -230,6 +208,8 @@ function ScheduleGrid({
 
 interface SectionsCollapsibleProps {
   courseSigle: string;
+  /** Último semestre en que se ofreció el ramo; es el que se muestra al abrir */
+  lastSemester?: string;
   className?: string;
   /** If provided, overrides internal semester state and hides the semester selector */
   externalSemester?: ValidSemester;
@@ -243,6 +223,7 @@ interface SectionsCollapsibleProps {
 
 export default function SectionsCollapsible({
   courseSigle,
+  lastSemester,
   className = "",
   externalSemester,
   onCourseAdded,
@@ -250,11 +231,10 @@ export default function SectionsCollapsible({
   allowedScheduleModules = [],
 }: SectionsCollapsibleProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const currentSemester = useCurrentSemester();
 
-  const defaultSemester =
-    (SEMESTERS.find((s) => s <= currentSemester) as ValidSemester | undefined) ?? SEMESTERS[0];
-  const [selectedSemester, setSelectedSemester] = useState<ValidSemester>(defaultSemester);
+  const [selectedSemester, setSelectedSemester] = useState<ValidSemester>(
+    SEMESTERS.find((s) => s === lastSemester) ?? LATEST_SEMESTER
+  );
 
   const effectiveSemester = externalSemester ?? selectedSemester;
 
@@ -265,12 +245,6 @@ export default function SectionsCollapsible({
   } = useSWR(
     `sections:${effectiveSemester}:${courseSigle}`,
     () => fetchSemesterSections(effectiveSemester, courseSigle),
-    { revalidateOnFocus: false }
-  );
-
-  const { data: quotaTimeline } = useSWR(
-    !externalSemester ? `quota:${effectiveSemester}:${courseSigle}` : null,
-    () => fetchQuotaTimeline(effectiveSemester as ValidSemester, courseSigle),
     { revalidateOnFocus: false }
   );
 
@@ -306,11 +280,9 @@ export default function SectionsCollapsible({
     setRefreshKey((prev) => prev + 1);
   };
 
-  const semesterLabel = (s: ValidSemester) => (s === currentSemester ? `${s} (actual)` : s);
-
   const semesterOptions: ComboboxOption[] = SEMESTERS.map((s) => ({
     value: s,
-    label: semesterLabel(s),
+    label: getSemesterLabel(s),
   }));
 
   const semesterSelect = (
@@ -422,9 +394,6 @@ export default function SectionsCollapsible({
           </CollapsibleContent>
         </Collapsible>
       </div>
-
-      {/* Historial de cupos — solo cuando no está controlado externamente */}
-      {!externalSemester && <QuotaHistorySection quotaTimeline={quotaTimeline} className="mt-3" />}
     </section>
   );
 }

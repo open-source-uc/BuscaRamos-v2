@@ -3,6 +3,7 @@
 import { useMemo, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useCurrentSemester } from "@/context/semesterCtx";
+import { getSemesterLabel } from "@/lib/semesters";
 import { CourseScore } from "@/types/types";
 import { Combobox, ComboboxOption } from "./Combobox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible";
@@ -176,8 +177,7 @@ export function CourseFilters({
     const options: ComboboxOption[] = [{ value: "all", label: "Todos los semestres" }];
 
     uniqueSemesters.forEach((semester) => {
-      const label = semester === currentSemester ? `${semester} (actual)` : semester;
-      options.push({ value: semester, label });
+      options.push({ value: semester, label: getSemesterLabel(semester) });
     });
 
     return options;

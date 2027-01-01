@@ -1,5 +1,7 @@
 import { TIME_SLOTS } from "@/lib/scheduleMatrixConstants";
-import { ACTUAL_SEMESTER } from "@/lib/academicCalendar";
+import { toast } from "sonner";
+import { getAcademicSemester } from "@/lib/academicCalendar";
+import type { ValidSemester } from "@/lib/semesters";
 import { VCalendar, eventTemplate } from "@/lib/icsHorario";
 import { formatScheduleLocation } from "@/lib/scheduleLocation";
 import type { icsEvent } from "@/lib/icsHorario";
@@ -61,13 +63,21 @@ function getClassTypeDescription(type: string): string {
 // Función principal para generar y descargar el archivo ICS
 export default function generateICSFromSchedule({
   matrix,
+  semester,
   hiddenCourses = [],
   filterType,
 }: {
   matrix: ScheduleMatrix;
+  semester: ValidSemester;
   hiddenCourses?: string[];
   filterType?: string;
 }) {
+  const academicSemester = getAcademicSemester(semester);
+  if (!academicSemester) {
+    toast.error(`No tenemos las fechas de clases de ${semester} para exportar el horario`);
+    return;
+  }
+
   const events: icsEvent[] = [];
 
   // Días de la semana en orden (sin domingo en la matriz)
@@ -105,12 +115,12 @@ export default function generateICSFromSchedule({
 
         // Buscar el primer día de la semana correspondiente al día de la clase
         const jsDayIndex = ["D", "L", "M", "W", "J", "V", "S"].indexOf(dayLetter);
-        let diff = jsDayIndex - ACTUAL_SEMESTER.start.getDay();
+        let diff = jsDayIndex - academicSemester.start.getDay();
         if (diff < 0) diff += 7;
 
         // Crear las fechas de inicio y fin del evento
-        const startDate = new Date(ACTUAL_SEMESTER.start);
-        startDate.setDate(ACTUAL_SEMESTER.start.getDate() + diff);
+        const startDate = new Date(academicSemester.start);
+        startDate.setDate(academicSemester.start.getDate() + diff);
         startDate.setHours(startHour, startMinute, 0, 0);
 
         const endDate = new Date(startDate);
@@ -121,7 +131,7 @@ export default function generateICSFromSchedule({
         const scheduleLocation = formatScheduleLocation(classInfo.campus, classInfo.classroom);
         const summary = escapeICSText(`${courseName} (${getClassTypeDescription(classInfo.type)})`);
         const description = escapeICSText(
-          `${courseName} (${classInfo.courseId}) - ${getClassTypeDescription(classInfo.type)}\nUbicacion: ${scheduleLocation}\nSemestre: ${ACTUAL_SEMESTER.name}`
+          `${courseName} (${classInfo.courseId}) - ${getClassTypeDescription(classInfo.type)}\nUbicacion: ${scheduleLocation}\nSemestre: ${academicSemester.name}`
         );
         const location = escapeICSText(scheduleLocation);
 
@@ -146,7 +156,7 @@ export default function generateICSFromSchedule({
   }
 
   // Generar el contenido del archivo ICS
-  const calendarEvents = events.map((event) => eventTemplate(event, ACTUAL_SEMESTER)).join("");
+  const calendarEvents = events.map((event) => eventTemplate(event, academicSemester)).join("");
 
   const icsContent = VCalendar(calendarEvents);
 
@@ -154,9 +164,9 @@ export default function generateICSFromSchedule({
   const typeFilter = filterType ? `_${getClassTypeDescription(filterType)}` : "";
   let filename = "";
   if (typeFilter) {
-    filename = `horario_${ACTUAL_SEMESTER.name}${typeFilter}.ics`;
+    filename = `horario_${academicSemester.name}${typeFilter}.ics`;
   } else {
-    filename = `horario_${ACTUAL_SEMESTER.name}.ics`;
+    filename = `horario_${academicSemester.name}.ics`;
   }
 
   // Descargar el archivo

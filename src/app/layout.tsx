@@ -6,10 +6,8 @@ import Script from "next/script";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingNavButton from "@/components/FloatingNavButton";
-import CoursesUnifiedPreloader from "@/components/CoursesUnifiedPreloader";
 import ChunkErrorRecovery from "@/components/ChunkErrorRecovery";
 import { AuthProvider } from "@/context/authCtx";
-import { CourseNameMapProvider } from "@/context/courseNameMapCtx";
 import { SemesterProvider } from "@/context/semesterCtx";
 import { Toaster } from "sonner";
 import { Banner } from "@/components/ui/Banner";
@@ -34,9 +32,6 @@ export const metadata: Metadata = {
     telephone: false,
   },
   metadataBase: new URL("https://buscaramos.osuc.dev"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "es_CL",
@@ -102,22 +97,19 @@ export default function RootLayout({
           </Banner>
         </section>
         <SemesterProvider>
-          <CourseNameMapProvider>
-            <AuthProvider>
-              <Header />
-              {children}
-              <Toaster
-                position="top-center"
-                expand={true}
-                richColors={true}
-                closeButton={true}
-                duration={4000}
-              />
-              <Footer />
-              <FloatingNavButton />
-              <CoursesUnifiedPreloader />
-            </AuthProvider>
-          </CourseNameMapProvider>
+          <AuthProvider>
+            <Header />
+            {children}
+            <Toaster
+              position="top-center"
+              expand={true}
+              richColors={true}
+              closeButton={true}
+              duration={4000}
+            />
+            <Footer />
+            <FloatingNavButton />
+          </AuthProvider>
         </SemesterProvider>
       </body>
     </html>
