@@ -11,6 +11,7 @@ export type semester = {
   name: `${string}-${string}`;
   start: Date;
   end: Date;
+  /** Cada fecha excluye las clases de ese día que empiezan a esa hora o después (00:00 = todo el día). */
   excludedDates: Date[];
 };
 
@@ -78,9 +79,13 @@ export const eventTemplate = (e: icsEvent, s: semester) => {
   const eventDayOfWeek = dayMap[e.day];
 
   // Filtrar fechas excluidas que caigan en el mismo día de la semana que el evento
-  const relevantExcludedDates = s.excludedDates.filter((excludedDate) => {
-    return excludedDate.getDay() === eventDayOfWeek;
-  });
+  // y que empiecen antes que él (hay días con actividades solo hasta cierta hora)
+  const minutesOfDay = (date: Date) => date.getHours() * 60 + date.getMinutes();
+  const relevantExcludedDates = s.excludedDates.filter(
+    (excludedDate) =>
+      excludedDate.getDay() === eventDayOfWeek &&
+      minutesOfDay(e.start) >= minutesOfDay(excludedDate)
+  );
 
   // Calcular las fechas excluidas con la hora específica del evento
   const excludedDatesWithTime = relevantExcludedDates.map((excludedDate) => {

@@ -5,7 +5,8 @@ import { yearSchedule2025 } from "./2025/yearSchedule";
 type SemesterCalendar = {
   semesterStart: string;
   semesterEnd: string;
-  excludedDates: { date: string; name: string; type: string }[];
+  /** Con `from` (HH:MM) solo se suspenden las clases que empiezan a esa hora o después. */
+  excludedDates: { date: string; name: string; type: string; from?: string }[];
 };
 
 export const academicCalendar: Record<string, SemesterCalendar | undefined> = {
