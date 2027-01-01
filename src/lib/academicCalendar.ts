@@ -15,14 +15,24 @@ type AcademicSemesterKey = keyof AcademicCalendar;
 type AcademicSemester = AcademicCalendar[AcademicSemesterKey];
 type AcademicExcludedDate = AcademicSemester["excludedDates"][number];
 
-const isAcademicSemesterKey = (semesterKey: string): semesterKey is AcademicSemesterKey =>
-  semesterKey in academicCalendar;
+/**
+ * Devuelve el semestre configurado más reciente que no sea posterior al pedido.
+ * El TAV (YYYY-3) no siempre tiene calendario; en ese caso se usa el semestre
+ * anterior en vez de romper las páginas que importan este módulo.
+ */
+function resolveSemesterKey(target: string): AcademicSemesterKey {
+  // "YYYY-N" ordena cronológicamente como texto
+  const keys = (Object.keys(academicCalendar) as AcademicSemesterKey[]).sort();
+  const resolved = keys.filter((key) => key <= target).at(-1) ?? keys[0];
 
-if (!isAcademicSemesterKey(CURRENT_SEMESTER)) {
-  throw new Error(`Missing academic calendar configuration for semester ${CURRENT_SEMESTER}`);
+  if (resolved !== target) {
+    console.warn(`Missing academic calendar for semester ${target}, using ${resolved}`);
+  }
+
+  return resolved;
 }
 
-const semesterKey = CURRENT_SEMESTER;
+const semesterKey = resolveSemesterKey(CURRENT_SEMESTER);
 const semesterConfig = academicCalendar[semesterKey];
 
 const SEMESTER_START = new Date(...stringToIcs(semesterConfig.semesterStart));
